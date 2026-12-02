@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -28,7 +27,7 @@ export default function Home() {
   const [currentPlayer, setCurrentPlayer] = useState<Player>("X");
   const [isResultModalOpen, setIsResultModalOpen] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
-  
+
   const [scores, setScores] = useState({
     X: 0,
     O: 0,
@@ -154,7 +153,7 @@ export default function Home() {
           isGameOver={isGameOver}
           onCellClick={handleCellClick}
         />
-        
+
         <WinnerModal
           winner={result.winner}
           isDraw={result.isDraw}
