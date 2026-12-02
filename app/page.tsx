@@ -8,6 +8,7 @@ import { RotateCcw, Gamepad2 } from "lucide-react";
 import GameBoard from "@/components/game-board";
 import GameScoreboard from "@/components/game-scoreboard";
 import GameStatus from "@/components/game-status";
+import WinnerModal from "@/components/winner-modal";
 
 import {
   createEmptyBoard,
@@ -121,6 +122,13 @@ export default function Home() {
           winningLine={result.winningLine}
           isGameOver={isGameOver}
           onCellClick={handleCellClick}
+        />
+        
+        <WinnerModal
+          winner={result.winner}
+          isDraw={result.isDraw}
+          onPlayAgain={handleNewGame}
+          onClose={() => {}}
         />
 
         {/* Controls */}
