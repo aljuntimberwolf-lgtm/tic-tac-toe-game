@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { RotateCcw, Gamepad2 } from "lucide-react";
+import { RotateCcw, Gamepad2, Volume2, VolumeX } from "lucide-react";
 
 import GameBoard from "@/components/game-board";
 import GameScoreboard from "@/components/game-scoreboard";
@@ -17,11 +17,17 @@ import {
   type Board,
   type Player,
 } from "@/lib/game-logic";
+import {
+  playMoveSound,
+  playWinSound,
+  playDrawSound,
+} from "@/lib/game-sounds";
 
 export default function Home() {
   const [board, setBoard] = useState<Board>(createEmptyBoard);
   const [currentPlayer, setCurrentPlayer] = useState<Player>("X");
   const [isResultModalOpen, setIsResultModalOpen] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
   
   const [scores, setScores] = useState({
     X: 0,
@@ -40,6 +46,10 @@ export default function Home() {
 
     setBoard(updatedBoard);
 
+    if (!isMuted) {
+      playMoveSound();
+    }
+
     const gameResult = getGameResult(updatedBoard);
 
     if (gameResult.winner || gameResult.isDraw) {
@@ -47,11 +57,15 @@ export default function Home() {
     }
 
     if (gameResult.winner) {
+      if (!isMuted) playWinSound();
+
       setScores((previous) => ({
         ...previous,
         [gameResult.winner!]: previous[gameResult.winner!] + 1,
       }));
     } else if (gameResult.isDraw) {
+      if (!isMuted) playDrawSound();
+
       setScores((previous) => ({
         ...previous,
         draws: previous.draws + 1,
@@ -105,6 +119,17 @@ export default function Home() {
           <p className="mt-3 text-sm text-slate-400">
             Two players. One board. One winner.
           </p>
+          <button
+            type="button"
+            onClick={() => setIsMuted((previous) => !previous)}
+            aria-label={isMuted ? "Unmute sounds" : "Mute sounds"}
+            aria-pressed={isMuted}
+            className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-slate-300 transition hover:border-cyan-400/40 hover:text-white"
+          >
+            {isMuted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+
+            {isMuted ? "Sound Off" : "Sound On"}
+          </button>
         </header>
 
         {/* Scoreboard */}
@@ -159,7 +184,7 @@ export default function Home() {
         </div>
 
         <footer className="mt-8 text-center text-xs tracking-wide text-slate-600">
-          BUILT FOR THE LOVE OF THE GAME
+          TIC-TAC-TOE GAME TEST
         </footer>
       </motion.div>
     </main>
