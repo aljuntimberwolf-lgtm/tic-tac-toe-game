@@ -10,6 +10,7 @@ import type { Player } from "@/lib/game-logic";
 interface WinnerModalProps {
   winner: Player | null;
   isDraw: boolean;
+  isOpen: boolean;
   onPlayAgain: () => void;
   onClose: () => void;
 }
@@ -17,11 +18,12 @@ interface WinnerModalProps {
 export default function WinnerModal({
   winner,
   isDraw,
+  isOpen,
   onPlayAgain,
   onClose,
 }: WinnerModalProps) {
   useEffect(() => {
-    if (!winner) return;
+    if (!isOpen || !winner) return;
 
     const duration = 2500;
     const end = Date.now() + duration;
@@ -47,11 +49,11 @@ export default function WinnerModal({
     };
 
     frame();
-  }, [winner]);
+  }, [isOpen, winner]);
 
   return (
     <AnimatePresence>
-      {(winner || isDraw) && (
+      {isOpen && (winner || isDraw) && (
         <motion.div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 backdrop-blur-md"
           initial={{ opacity: 0 }}

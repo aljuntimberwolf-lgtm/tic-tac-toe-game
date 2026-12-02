@@ -16,8 +16,6 @@ export default function GameStatus({
   winner,
   isDraw,
 }: GameStatusProps) {
-  const gameOver = winner !== null || isDraw;
-
   return (
     <div className="flex min-h-[90px] items-center justify-center text-center">
       <AnimatePresence mode="wait">
@@ -60,7 +58,7 @@ export default function GameStatus({
             exit={{ opacity: 0, y: -12 }}
           >
             <h2 className="text-xl font-black text-white sm:text-2xl">
-              IT'S A DRAW!
+              IT&apos;S A DRAW!
             </h2>
             <p className="text-sm text-slate-400">
               Great match! Nobody takes this round.
@@ -95,7 +93,7 @@ export default function GameStatus({
                 >
                   {currentPlayer}
                 </span>
-                'S TURN
+                &apos;S TURN
               </h2>
               <p className="text-sm text-slate-400">
                 Choose your next move

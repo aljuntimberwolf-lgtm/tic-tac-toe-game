@@ -21,7 +21,8 @@ import {
 export default function Home() {
   const [board, setBoard] = useState<Board>(createEmptyBoard);
   const [currentPlayer, setCurrentPlayer] = useState<Player>("X");
-
+  const [isResultModalOpen, setIsResultModalOpen] = useState(false);
+  
   const [scores, setScores] = useState({
     X: 0,
     O: 0,
@@ -41,6 +42,10 @@ export default function Home() {
 
     const gameResult = getGameResult(updatedBoard);
 
+    if (gameResult.winner || gameResult.isDraw) {
+      setIsResultModalOpen(true);
+    }
+
     if (gameResult.winner) {
       setScores((previous) => ({
         ...previous,
@@ -59,6 +64,7 @@ export default function Home() {
   function handleNewGame() {
     setBoard(createEmptyBoard());
     setCurrentPlayer("X");
+    setIsResultModalOpen(false);
   }
 
   function handleResetScore() {
@@ -127,8 +133,9 @@ export default function Home() {
         <WinnerModal
           winner={result.winner}
           isDraw={result.isDraw}
+          isOpen={isResultModalOpen}
           onPlayAgain={handleNewGame}
-          onClose={() => {}}
+          onClose={() => setIsResultModalOpen(false)}
         />
 
         {/* Controls */}

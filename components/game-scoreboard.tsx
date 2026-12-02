@@ -2,7 +2,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Trophy, Users, Minus } from "lucide-react";
+import { Users, Minus } from "lucide-react";
 import type { Player } from "@/lib/game-logic";
 
 interface GameScoreboardProps {
